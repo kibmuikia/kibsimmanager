@@ -26,7 +26,7 @@ const PACKAGE = "kib.dev.simmanager.ui.theme";
 
 const SPEC_CANDIDATES = [
   path.join(ROOT, "data/regal-navy-gold-theme-spec.json"),
-  path.join(ROOT, "data/theme_to_use/regal-navy-gold-theme-spec.json"),
+  path.join(ROOT, "data/theme_data/regal-navy-gold-theme-spec.json"),
 ];
 const SPEC_PATH = SPEC_CANDIDATES.find(existsSync) ?? SPEC_CANDIDATES[0];
 const OUT_DIR = path.join(

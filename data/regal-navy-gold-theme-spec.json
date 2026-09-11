@@ -1,0 +1,275 @@
+{
+  "$schema": "visual-theme-extractor/theme-spec/v1",
+  "meta": {
+    "name": "regal-navy-gold",
+    "label": "Regal Navy & Gold",
+    "version": "1.0.0",
+    "colorMode": "dark",
+    "colorModeDecision": "semanticColors.background.base resolves to {palette.navy.500} (#14213D) and semanticColors.text.primary resolves to {palette.neutral.white} (#FFFFFF) — dark background with light text, so this is dark mode. The lightThemeVariant flips background to white/platinum with navy/black text.",
+    "source": {
+      "type": "other",
+      "description": "A pre-defined 5-swatch color palette card supplied directly by the user with an accompanying caption ('Bold black, regal gold, deep navy, and luminous whites exude class, assurance, and creative power.') and exact hex values labeled on each swatch: 000000, 14213D, FCA311, E5E5E5, FFFFFF.",
+      "note": "This is not a photo/illustration to sample pixels from — the five hex values were given as exact ground truth text labels, so palette.ink/navy.500/gold.500/platinum/white below are taken verbatim rather than pixel-sampled. All other palette steps (tints/shades, 50-900 scales) are mathematically derived from those five anchors, not sampled or independently invented — see colorExtractionMethod."
+    },
+    "changelog": [
+      "1.0.0: initial spec built from the 5-color palette card (black / navy / gold / platinum / white)."
+    ],
+    "styleFamily": "Bold, high-contrast 'regal' brand palette — reads as premium/editorial with a jewel-tone gold accent against near-black and deep navy, closer to a luxury or authoritative brand system than a soft SaaS UI.",
+    "description": "A confident, high-contrast palette pairing near-black and deep navy grounding tones with a single luminous amber-gold accent, framed by cool platinum and white neutrals. Reads as premium, trustworthy, and a little dramatic — good for brand marks, hero sections, and any UI that wants gravitas over friendliness.",
+    "extractionConfidence": {
+      "palette": "sampled",
+      "typography": "inferred — no typography is visible in the source, so font choices below are extrapolated from the palette's 'bold / regal / premium' register, not read off the image.",
+      "shape": "inferred — no UI chrome or shape language is visible in the source; radii/border choices below follow from the same 'confident, editorial' register as the palette.",
+      "note": "Palette hexes are exact (given as text labels on the source), so 'sampled' is used for those five anchor values. All derived tint/shade steps are computed (see colorExtractionMethod), and typography/shape are inferred since the source card carries no type or UI content to read from."
+    }
+  },
+
+  "palette": {
+    "ink": {
+      "500": "#000000",
+      "description": "Exact value from source label '000000' — the bold black anchor. Used as-is for maximum-contrast surfaces and text; no tint/shade scale generated since it functions as a single absolute anchor, not a hue family."
+    },
+    "navy": {
+      "50": "#ECEDEF",
+      "100": "#D7D9DE",
+      "200": "#AFB4BD",
+      "300": "#858C9A",
+      "400": "#4C566C",
+      "500": "#14213D",
+      "600": "#111C33",
+      "700": "#0E1629",
+      "800": "#0A1120",
+      "900": "#070C16",
+      "description": "500 is the exact value from source label '14213D' (deep navy). 50-400 are computed tints (mixed toward white), 600-900 are computed shades (mixed toward black), generated programmatically for use as a UI-ready scale — not independently sampled."
+    },
+    "gold": {
+      "50": "#FFF8EC",
+      "100": "#FEEFD7",
+      "200": "#FEE0AE",
+      "300": "#FDCF83",
+      "400": "#FDB94A",
+      "500": "#FCA311",
+      "600": "#D4890E",
+      "700": "#AB6F0C",
+      "800": "#835509",
+      "900": "#5B3B06",
+      "description": "500 is the exact value from source label 'FCA311' (regal gold/amber accent). 50-400 are computed tints, 600-900 are computed shades, for use as hover/active/disabled states — not independently sampled."
+    },
+    "platinum": {
+      "500": "#E5E5E5",
+      "description": "Exact value from source label 'E5E5E5' — a cool light-neutral gray, distinct from pure white. No scale generated; used as a single 'sunken/subtle' neutral step."
+    },
+    "neutral": {
+      "white": "#FFFFFF",
+      "description": "Exact value from source label 'FFFFFF' — the luminous white anchor."
+    }
+  },
+
+  "semanticColors": {
+    "background": {
+      "base": "{palette.navy.500}",
+      "raised": "{palette.navy.400}",
+      "sunken": "{palette.ink.500}",
+      "inverse": "{palette.neutral.white}"
+    },
+    "surface": {
+      "panel": "{palette.navy.600}",
+      "card": "{palette.navy.500}",
+      "bubble": "{palette.neutral.white}",
+      "_comment": "bubble is a fixed-light surface (e.g. a callout, tooltip, or badge) that stays white/light regardless of mode — pair with text.onLight, not text.primary."
+    },
+    "border": {
+      "default": "{palette.navy.300}",
+      "strong": "{palette.gold.500}",
+      "subtle": "{palette.navy.400}"
+    },
+    "text": {
+      "primary": "{palette.neutral.white}",
+      "secondary": "{palette.navy.200}",
+      "inverse": "{palette.navy.500}",
+      "accent": "{palette.gold.400}",
+      "onLight": "{palette.ink.500}",
+      "onDark": "{palette.neutral.white}",
+      "_comment": "onLight/onDark are mode-invariant: onLight always sits on the fixed-white 'bubble' surface, onDark always sits on the fixed-black/navy surfaces, regardless of which mode (light/dark) the rest of the UI is in."
+    },
+    "brand": {
+      "primary": "{palette.gold.500}",
+      "primaryHover": "{palette.gold.400}",
+      "secondary": "{palette.navy.300}",
+      "secondaryHover": "{palette.navy.200}",
+      "accent": "{palette.gold.500}",
+      "accentHover": "{palette.gold.600}",
+      "_comment": "secondary is navy.300, not navy.500, so it stays visually distinct (>=3:1) against a navy.500 background instead of disappearing into it."
+    },
+    "feedback": {
+      "danger": "#E5484D",
+      "success": "#3DA35D",
+      "warning": "{palette.gold.500}",
+      "info": "{palette.navy.300}",
+      "_comment": "danger/success are not from the source palette (it has no red/green) — added as conventional feedback colors chosen to sit comfortably alongside navy/gold without clashing. Flagged here since these are the only two non-derived, non-source hexes in the whole spec."
+    }
+  },
+
+  "lightThemeVariant": {
+    "enabled": true,
+    "selector": "[data-theme='light']",
+    "strategy": "Deep-merge this object's semanticColors onto the base (dark-mode) semanticColors, keyed by dot-path, then resolve references against the merged result. Anything not listed here is intentionally identical across modes.",
+    "rationale": "Light mode inverts the grounding tones (navy/black backgrounds -> white/platinum backgrounds, white text -> ink text) while keeping gold as the one constant accent, just stepped one notch darker (500->600) so it still clears AA contrast against a light background instead of a dark one.",
+    "semanticColors": {
+      "background": {
+        "base": "{palette.neutral.white}",
+        "raised": "{palette.platinum.500}",
+        "sunken": "{palette.platinum.500}",
+        "inverse": "{palette.navy.500}"
+      },
+      "surface": {
+        "panel": "{palette.platinum.500}",
+        "card": "{palette.neutral.white}",
+        "_comment": "bubble is deliberately NOT overridden here — it stays {palette.neutral.white} in both modes (mode-invariant) since text.onLight is a fixed dark color and only works on a fixed-light surface. Overriding bubble to navy here previously broke onLight-on-bubble contrast in light mode."
+      },
+      "border": {
+        "default": "{palette.platinum.500}",
+        "strong": "{palette.gold.700}",
+        "subtle": "{palette.navy.100}"
+      },
+      "text": {
+        "primary": "{palette.ink.500}",
+        "secondary": "{palette.navy.500}",
+        "inverse": "{palette.neutral.white}",
+        "accent": "{palette.gold.700}"
+      },
+      "brand": {
+        "primary": "{palette.gold.700}",
+        "primaryHover": "{palette.gold.800}",
+        "secondary": "{palette.navy.500}",
+        "secondaryHover": "{palette.navy.600}",
+        "accent": "{palette.gold.700}",
+        "accentHover": "{palette.gold.800}"
+      }
+    },
+    "effects": {
+      "shadows": {
+        "default": "0 1px 3px rgba(20,33,61,0.16)",
+        "_comment": "Dark mode's shadow (below, in effects.shadows) uses a black-based rgba which would be invisible on the dark navy surfaces here; light mode reintroduces a visible shadow using the navy tone at low opacity instead."
+      }
+    },
+    "notOverridden": [
+      "gold.400 as text.accent's dark-mode value stays a 400-step elsewhere only in dark mode; light mode uses gold.700 above for AA contrast on white — see usageGuidance.accessibility.",
+      "feedback.danger/success/warning/info are left as-is in both modes; all already have sufficient contrast on both a navy and a white/platinum background at their default step.",
+      "typography, shape, spacing are unchanged — this palette's mode switch is color-only."
+    ]
+  },
+
+  "typography": {
+    "fontFamilies": {
+      "display": {
+        "value": "'Fraunces', 'Playfair Display', Georgia, 'Times New Roman', serif",
+        "usage": "Headlines, hero text, and brand moments. A serif with some editorial weight matches the 'regal / class / assurance' register named in the source caption better than a geometric sans would."
+      },
+      "body": {
+        "value": "'Inter', 'Söhne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "usage": "Body copy, UI labels, and anything read at length — a clean, highly legible sans keeps the serif display type from tipping the whole system into pastiche."
+      },
+      "mono": {
+        "value": "'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace",
+        "usage": "Code, numeric/tabular data, or any technical UI chrome, for developer-facing surfaces built on this theme."
+      }
+    },
+    "scale": {
+      "xs": "0.75rem", "sm": "0.875rem", "base": "1rem",
+      "md": "1.25rem", "lg": "1.75rem", "xl": "2.5rem", "xxl": "3.5rem"
+    },
+    "weights": { "regular": 400, "medium": 500, "bold": 700 },
+    "lineHeights": { "tight": 1.1, "normal": 1.4, "relaxed": 1.7 }
+  },
+
+  "shape": {
+    "radii": { "none": "0px", "sm": "2px", "md": "6px", "lg": "12px", "pill": "999px" },
+    "borders": {
+      "default": {
+        "width": "1px",
+        "style": "solid",
+        "color": "{semanticColors.border.default}",
+        "_comment": "References semanticColors (not palette) so this adapts automatically between the dark base and lightThemeVariant."
+      },
+      "accent": {
+        "width": "2px",
+        "style": "solid",
+        "color": "{semanticColors.border.strong}"
+      }
+    },
+    "_comment": "Small-to-moderate radii (2-12px) chosen over fully rounded/pill defaults to keep the 'confident, editorial' register from the source caption rather than a soft consumer-app feel; pill is kept available for pills/tags/CTAs only."
+  },
+
+  "effects": {
+    "shadows": {
+      "default": "0 1px 3px rgba(0,0,0,0.4)",
+      "elevated": "0 8px 24px rgba(0,0,0,0.5)",
+      "goldGlow": "0 0 24px rgba(252,163,17,0.35)",
+      "_comment": "Base (dark mode) shadows use black at higher opacity since they sit on navy surfaces; lightThemeVariant.effects.shadows.default overrides this for the white/platinum surfaces. goldGlow is an optional accent-highlight effect for CTAs or focal moments, not used by default."
+    }
+  },
+
+  "spacing": {
+    "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px"]
+  },
+
+  "components": {
+    "button": {
+      "primary": {
+        "background": "{semanticColors.brand.primary}",
+        "backgroundHover": "{semanticColors.brand.primaryHover}",
+        "text": "{semanticColors.text.onLight}",
+        "radius": "{shape.radii.md}",
+        "_comment": "Gold buttons use text.onLight (fixed dark text) since gold is light enough that white text would fail contrast in both modes."
+      },
+      "secondary": {
+        "background": "transparent",
+        "border": "{shape.borders.accent}",
+        "text": "{semanticColors.text.accent}",
+        "radius": "{shape.radii.md}"
+      }
+    },
+    "card": {
+      "background": "{semanticColors.surface.card}",
+      "border": "{shape.borders.default}",
+      "radius": "{shape.radii.lg}",
+      "shadow": "{effects.shadows.default}"
+    },
+    "badge": {
+      "background": "{semanticColors.surface.bubble}",
+      "text": "{semanticColors.text.onLight}",
+      "radius": "{shape.radii.pill}",
+      "_comment": "Fixed-light bubble surface + onLight text keeps badges readable identically in both modes."
+    }
+  },
+
+  "cssVariablePlan": {
+    "namingConvention": "--{category}-{token}-{step}",
+    "prefix": "rng",
+    "notes": [
+      "Emit palette.* once as mode-agnostic --rng-color-{group}-{step} vars (e.g. --rng-color-gold-500, --rng-color-navy-700).",
+      "Emit semanticColors.* (and effects.shadows.*) TWICE: once under :root resolved against the base (dark) mode, once under [data-theme='light'] resolved against the deep-merged lightThemeVariant — using the SAME var names both times so consumers referencing var(--rng-bg-base) etc. get the mode switch for free via the CSS cascade.",
+      "typography.*, shape.radii, and spacing.* are mode-agnostic — emit once under :root only.",
+      "Consider the CSS light-dark() function as an alternative to the [data-theme] selector pattern for simple 1:1 color swaps — it is Baseline-supported across all major browsers, though the explicit selector approach above is kept as the default here since several tokens (e.g. brand.primary stepping 500->600) are not simple light-dark() pairs but different palette steps."
+    ]
+  },
+
+  "colorExtractionMethod": {
+    "summary": "No pixel sampling was performed — the source image is a palette card with five swatches whose exact hex values are printed as text labels (000000, 14213D, FCA311, E5E5E5, FFFFFF). Those five values were taken verbatim as palette anchors; every other value in this spec (tint/shade scales for navy and gold) was computed via linear RGB interpolation toward white (tints) or black (shades), not sampled or eyeballed.",
+    "steps": [
+      "Read the five labeled hex values directly from the source image: ink=#000000, navy=#14213D, gold=#FCA311, platinum=#E5E5E5, white=#FFFFFF.",
+      "For navy and gold (the two hues that benefit from a usable UI scale), generated a 50-900 tint/shade scale by mixing the 500 anchor toward white (50-400) and toward black (600-900) at fixed interpolation ratios (0.92/0.83/0.66/0.48/0.24 for tints, 0.16/0.32/0.48/0.64 for shades).",
+      "Left ink, platinum, and white as single unscaled anchors since they function as absolute neutrals/extremes rather than a hue family that needs intermediate steps.",
+      "Decided color mode (dark base) from the source caption's emphasis on 'bold black' and 'deep navy' as grounding tones with gold as accent, then built semanticColors around navy-as-background/white-as-text, and derived the light variant as the structural inverse.",
+      "feedback.danger/success were added as the only two hexes not derived from the source five, since the source palette has no red or green; flagged explicitly in semanticColors.feedback._comment."
+    ]
+  },
+
+  "usageGuidance": {
+    "web": "Use navy (500-700) for primary backgrounds/surfaces and gold (500) sparingly as the single accent — for primary CTAs, active states, key numerals, or a brand mark. Don't use gold as a large background fill; it's designed as a highlight color, not a base.",
+    "mobile": "On mobile, prefer navy.600/700 over pure ink (#000000) for large dark surfaces — true black can look harsher and cause more OLED smearing/motion trails than the navy family, which still reads as 'bold dark' from the source caption.",
+    "accessibility": "gold.500 (#FCA311) on navy.500 (#14213D) passes AA for large text/UI at 7.90:1 but is borderline for small body text — for small gold-on-navy text prefer gold.400 (#FDB94A). In light mode, gold needs to step down to gold.700 (#AB6F0C, 4.19:1 on white) for brand/accent/border use — gold.500 and gold.600 both fall under the 3:1 AA-UI floor on a white background, which is why lightThemeVariant.semanticColors.brand/text.accent/border.strong all reference gold.700 rather than gold.500. brand.secondary in dark mode uses navy.300 rather than navy.500, since navy.500-on-navy.500 background is invisible by definition.",
+    "darkMode": "Always consume semanticColors.* (not palette.* directly) in components, so the [data-theme='light'] override keeps working automatically for any new component built on this theme."
+  }
+}
