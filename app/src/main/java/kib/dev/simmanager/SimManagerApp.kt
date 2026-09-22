@@ -1,3 +1,8 @@
 package kib.dev.simmanager
 
-// TODO: implement SimManagerApp
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class SimManagerApp : Application()
+
