@@ -1,4 +1,4 @@
-package kib.dev.simmanager.ui.theme
+package kib.dev.simmanager.core.ui.theme
 
 // AUTO-GENERATED — DO NOT EDIT DIRECTLY
 // Source: data/regal-navy-gold-theme-spec.json (v1.0.0)

@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const PACKAGE = "kib.dev.simmanager.ui.theme";
+const PACKAGE = "kib.dev.simmanager.core.ui.theme";
 
 const SPEC_CANDIDATES = [
   path.join(ROOT, "data/regal-navy-gold-theme-spec.json"),
@@ -31,7 +31,7 @@ const SPEC_CANDIDATES = [
 const SPEC_PATH = SPEC_CANDIDATES.find(existsSync) ?? SPEC_CANDIDATES[0];
 const OUT_DIR = path.join(
   ROOT,
-  "app/src/main/java/kib/dev/simmanager/ui/theme",
+  "app/src/main/java/kib/dev/simmanager/core/ui/theme",
 );
 
 if (!existsSync(SPEC_PATH)) {
