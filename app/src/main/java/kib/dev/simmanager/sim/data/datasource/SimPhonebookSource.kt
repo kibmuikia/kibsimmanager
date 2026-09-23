@@ -1,9 +1,13 @@
 package kib.dev.simmanager.sim.data.datasource
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.provider.SimPhonebookContract
 import android.telephony.SubscriptionManager
 import androidx.annotation.RequiresApi
+import androidx.annotation.RequiresPermission
+import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kib.dev.simmanager.sim.data.model.SimCardInfo
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +25,14 @@ class SimPhonebookSource @Inject constructor(
     @ApplicationContext private val context: Context,
     private val subscriptionManager: SubscriptionManager,
 ) {
+    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     suspend fun getSimCards(): List<SimCardInfo> = withContext(Dispatchers.IO) {
+        if (!hasReadPhoneState()) {
+            // Permission gate screen should prevent this, but a user can revoke
+            // it from system Settings mid-session — fail soft, not with a crash.
+            return@withContext emptyList()
+        }
+
         val activeSubs = runCatching { subscriptionManager.activeSubscriptionInfoList }
             .getOrNull().orEmpty()
 
@@ -77,4 +88,10 @@ class SimPhonebookSource @Inject constructor(
             )
         }
     }
+
+    private fun hasReadPhoneState(): Boolean =
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.READ_PHONE_STATE,
+        ) == PackageManager.PERMISSION_GRANTED
 }
