@@ -9,7 +9,7 @@ import kib.dev.simmanager.BuildConfig
 import kib.dev.simmanager.core.ui.components.PlaceholderScreen
 //import kib.dev.simmanager.sim.presentation.contactlist.ContactListScreen
 //import kib.dev.simmanager.sim.presentation.copywizard.CopyWizardScreen
-//import kib.dev.simmanager.sim.presentation.dashboard.DashboardScreen
+import kib.dev.simmanager.sim.presentation.dashboard.DashboardScreen
 //import kib.dev.simmanager.sim.presentation.editcontact.EditContactScreen
 import kib.dev.simmanager.sim.presentation.permission.PermissionRationaleScreen
 //import kib.dev.simmanager.sim.presentation.settings.SettingsScreen
@@ -52,18 +52,18 @@ fun SimNavHost(
         }
 
         composable(Routes.DASHBOARD) {
-//            DashboardScreen(
-//                onOpenSimContacts = { subId ->
-//                    navController.navigate(Routes.contactList(subId))
-//                },
-//                onOpenCopyWizard = {
-//                    navController.navigate(Routes.COPY_WIZARD)
-//                },
-//                onOpenSettings = {
-//                    navController.navigate(Routes.SETTINGS)
-//                }
-//            )
-            PlaceholderScreen(name = "Dashboard Screen")
+            DashboardScreen(
+                onOpenSimContacts = { subId ->
+                    navController.navigate(Routes.contactList(subId))
+                },
+                onOpenCopyWizard = {
+                    navController.navigate(Routes.COPY_WIZARD)
+                },
+                onOpenSettings = {
+                    navController.navigate(Routes.SETTINGS)
+                }
+            )
+//            PlaceholderScreen(name = "Dashboard Screen")
         }
 
         composable(

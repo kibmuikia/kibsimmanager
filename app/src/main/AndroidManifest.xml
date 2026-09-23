@@ -2,6 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Read SIM card state and phonebook storage -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Read device contacts (needed for copy wizard source) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- Write to SIM card phonebook -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
+    <!-- Required for reading SIM contacts on some OEM devices (Samsung, Xiaomi) -->
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" tools:ignore="ProtectedPermissions" />
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.sim" android:required="true" />
+
     <application
         android:name=".SimManagerApp"
         android:allowBackup="false"
