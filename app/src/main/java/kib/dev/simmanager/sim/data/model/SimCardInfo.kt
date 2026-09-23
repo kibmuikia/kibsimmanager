@@ -1,4 +1,3 @@
-// sim/data/model/SimCardInfo.kt
 package kib.dev.simmanager.sim.data.model
 
 /**

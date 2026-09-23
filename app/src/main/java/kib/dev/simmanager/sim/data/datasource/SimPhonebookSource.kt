@@ -37,7 +37,7 @@ class SimPhonebookSource @Inject constructor(
             .getOrNull().orEmpty()
 
         activeSubs.mapIndexed { index, subInfo ->
-            val efUri = SimPhonebookContract.ElementaryFiles.getContentUri(
+            val efUri = SimPhonebookContract.ElementaryFiles.getItemUri(
                 subInfo.subscriptionId,
                 SimPhonebookContract.ElementaryFiles.EF_ADN,
             )
@@ -45,7 +45,7 @@ class SimPhonebookSource @Inject constructor(
                 if (cursor.moveToFirst()) {
                     val recordCount = cursor.getColumnIndex(SimPhonebookContract.ElementaryFiles.RECORD_COUNT)
                         .let { if (it >= 0) cursor.getInt(it) else 0 }
-                    val maxRecordCount = cursor.getColumnIndex(SimPhonebookContract.ElementaryFiles.MAX_RECORD_COUNT)
+                    val maxRecordCount = cursor.getColumnIndex(SimPhonebookContract.ElementaryFiles.MAX_RECORDS)
                         .let { if (it >= 0) cursor.getInt(it) else 0 }
                     val nameMax = cursor.getColumnIndex(SimPhonebookContract.ElementaryFiles.NAME_MAX_LENGTH)
                         .let { if (it >= 0) cursor.getInt(it) else 20 }
